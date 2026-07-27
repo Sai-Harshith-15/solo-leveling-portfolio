@@ -14,6 +14,7 @@ import Rank from './components/Rank';
 import Profile from './components/Profile';
 import Party from './components/Party';
 import Footer from './components/Footer';
+import SoundToggle from './components/SoundToggle';
 
 // Simple Three.js background (replaces ParticleBackground)
 import DungeonBackground from './components/DungeonBackground';
@@ -61,6 +62,7 @@ export default function App() {
             </Suspense>
           </main>
           <Footer />
+          <SoundToggle />
         </>
       )}
     </>

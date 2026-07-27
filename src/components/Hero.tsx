@@ -168,15 +168,42 @@ const Hero = forwardRef<HTMLElement>(function Hero(_props, ref) {
         </div>
       </div>
 
-      {/* Purple Beam */}
+      {/* Purple Light Beam — Solo Leveling signature */}
       <div
-        className="hero-beam absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none"
+        className="hero-beam absolute top-0 left-1/2 pointer-events-none z-10"
         style={{
-          width: 'min(300px, 30vw)',
-          height: '60vh',
-          background: 'linear-gradient(180deg, transparent 0%, rgba(124,58,237,0.08) 30%, rgba(124,58,237,0.2) 60%, rgba(124,58,237,0.08) 100%)',
-          filter: 'blur(40px)',
-          animation: 'beamPulse 4s ease-in-out infinite',
+          width: 'min(200px, 25vw)',
+          height: '70vh',
+          marginLeft: 'calc(min(200px, 25vw) / -2)',
+          background: 'linear-gradient(180deg, rgba(124,58,237,0.6) 0%, rgba(124,58,237,0.35) 30%, rgba(139,92,246,0.15) 60%, rgba(0,212,255,0.05) 85%, transparent 100%)',
+          filter: 'blur(25px)',
+          animation: 'beamPulse 3s ease-in-out infinite',
+        }}
+      />
+      {/* Beam core — sharper */}
+      <div
+        className="hero-beam absolute top-0 left-1/2 pointer-events-none z-10"
+        style={{
+          width: 'min(60px, 8vw)',
+          height: '65vh',
+          marginLeft: 'calc(min(60px, 8vw) / -2)',
+          background: 'linear-gradient(180deg, rgba(168,85,247,0.9) 0%, rgba(124,58,237,0.5) 35%, rgba(0,212,255,0.15) 65%, transparent 100%)',
+          filter: 'blur(8px)',
+          animation: 'beamPulse 3s ease-in-out infinite 0.5s',
+        }}
+      />
+      {/* Beam origin glow dot */}
+      <div
+        className="hero-beam absolute top-0 left-1/2 pointer-events-none z-10"
+        style={{
+          width: '16px',
+          height: '16px',
+          marginLeft: '-8px',
+          marginTop: '-4px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, #a78bfa, #7c3aed, transparent)',
+          boxShadow: '0 0 40px #8b5cf6, 0 0 80px #7c3aed, 0 0 120px rgba(124,58,237,0.5)',
+          animation: 'beamPulse 3s ease-in-out infinite',
         }}
       />
 

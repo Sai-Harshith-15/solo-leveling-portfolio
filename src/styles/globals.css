@@ -193,8 +193,8 @@
 
   /* ─── PURPLE BEAM ANIMATION ─── */
   @keyframes beamPulse {
-    0%, 100% { opacity: 0.3; transform: scaleY(1); }
-    50% { opacity: 0.6; transform: scaleY(1.02); }
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
   }
 
   /* ─── SCAN LINE FOR FORM FIELDS ─── */
