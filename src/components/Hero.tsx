@@ -1,103 +1,193 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+// ─── HERO SECTION ───
+// Shadow Monarch awakening — accepts forwarded ref for AriseOverlay trigger
 
-export default function Hero() {
+import { useEffect, useRef, forwardRef } from 'react';
+import gsap from 'gsap';
+import { hunterProfile } from '../data/rpg-data';
+import SystemWindow from './SystemWindow';
+import RankBadge from './RankBadge';
+
+const Hero = forwardRef<HTMLElement>(function Hero(_props, ref) {
   const sectionRef = useRef<HTMLElement>(null);
+  const nameRef = useRef<HTMLHeadingElement>(null);
+
+  // Merge forwarded ref with local ref
+  const setRefs = (el: HTMLElement | null) => {
+    (sectionRef as React.MutableRefObject<HTMLElement | null>).current = el;
+    if (typeof ref === 'function') ref(el);
+    else if (ref) (ref as React.MutableRefObject<HTMLElement | null>).current = el;
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.hero-image', { opacity: 0, scale: 1.05, duration: 1.4, ease: 'power3.out' });
-      gsap.from('.hero-line', { opacity: 0, x: -20, duration: 0.8, delay: 0.4 });
-      gsap.from('.hero-name', { opacity: 0, y: 30, duration: 0.8, delay: 0.6 });
-      gsap.from('.hero-role', { opacity: 0, y: 20, duration: 0.8, delay: 0.75 });
-      gsap.from('.hero-text', { opacity: 0, y: 20, duration: 0.8, delay: 0.9 });
-      gsap.from('.hero-actions', { opacity: 0, y: 20, duration: 0.8, delay: 1.1 });
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      tl.from('.hero-image', { opacity: 0, scale: 1.08, duration: 1.4, ease: 'power3.out' }, 0);
+      tl.from('.hero-line', { opacity: 0, x: -20, duration: 0.8 }, 0.3);
+      tl.from('.hero-label', { opacity: 0, y: 20, duration: 0.6 }, 0.4);
+
+      if (nameRef.current) {
+        const text = nameRef.current.textContent || '';
+        nameRef.current.innerHTML = '';
+        const chars = text.split('');
+        chars.forEach((char) => {
+          const span = document.createElement('span');
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          span.style.display = 'inline-block';
+          span.className = 'hero-char';
+          nameRef.current!.appendChild(span);
+        });
+
+        tl.from('.hero-char', {
+          opacity: 0,
+          y: 20,
+          rotationX: -40,
+          stagger: 0.03,
+          duration: 0.5,
+          ease: 'power4.out',
+        }, 0.6);
+      }
+
+      tl.from('.hero-role', { opacity: 0, y: 15, duration: 0.6 }, 1.1);
+      tl.from('.hero-text', { opacity: 0, y: 20, duration: 0.7 }, 1.3);
+      tl.from('.hero-actions', { opacity: 0, y: 20, duration: 0.7 }, 1.5);
+      tl.from('.hero-stats', { opacity: 0, scale: 0.85, duration: 0.5, ease: 'back.out(1.5)' }, 1.7);
+      tl.from('.hero-scroll', { opacity: 0, duration: 0.8 }, 2.0);
+      tl.from('.hero-beam', { scaleY: 0, transformOrigin: 'top', duration: 0.8 }, 1.5);
     }, sectionRef);
+
     return () => ctx.revert();
   }, []);
 
   return (
     <section
       id="home"
-      ref={sectionRef}
+      ref={setRefs}
       className="relative min-h-screen flex items-center overflow-hidden"
       style={{ paddingTop: '6rem' }}
     >
-      <div className="w-full max-w-[1400px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-0">
-        {/* Left: Text — left aligned, stacked */}
+      <div className="w-full max-w-[1400px] mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-0">
+        {/* LEFT */}
         <div className="flex flex-col justify-center py-16 lg:py-0 lg:pr-16">
           <div className="hero-line w-12 h-px bg-cyan mb-8" />
 
-          <p className="section-label hero-line">Full Stack AI Developer</p>
+          <div className="hero-label flex items-center gap-3 mb-6">
+            <p className="font-display text-xs tracking-[0.12em] uppercase text-cyan">CLASS DESIGNATION</p>
+            <RankBadge size="md" />
+          </div>
 
-          <h1 className="hero-name font-display font-light text-[clamp(2.5rem,8vw,6rem)] leading-[0.95] tracking-[-0.04em] text-ice mb-6">
-            Sai
-            <br />
-            Harshith
-            <br />
-            <span className="text-cyan">Vanga</span>
+          <h1
+            ref={nameRef}
+            className="hero-name font-display font-light text-[clamp(2.5rem,8vw,6rem)] leading-[0.95] tracking-[-0.04em] text-ice mb-4"
+          >
+            Sai Harshith Vanga
           </h1>
 
-          <p className="hero-text body-text mb-10">
-            I build production AI systems — agentic workflows, RAG pipelines, and full-stack
-            applications. Currently shipping at Viprata Software. Open to freelance &amp; full-time.
+          <p className="hero-role font-display text-lg text-ice-muted mb-6">
+            <span className="text-cyan">&gt;</span>{' '}
+            <span className="text-shadow-light">{hunterProfile.class}</span>
+            <span className="inline-block w-2 h-5 ml-1 bg-cyan animate-pulse align-middle" />
           </p>
 
-          <div className="hero-actions flex flex-wrap gap-4">
-            <a href="/resume.pdf" download className="btn-primary">
+          <p className="hero-text body-text mb-10">
+            {hunterProfile.tagline}
+          </p>
+
+          <div className="hero-actions flex flex-wrap gap-4 relative">
+            <a href="/resume.pdf" download className="btn-primary relative z-10">
               Download Resume
             </a>
-            <a href="#projects" className="btn-ghost">
-              View Work →
+            <a href="#quests" className="btn-ghost">
+              View Quests →
             </a>
           </div>
 
-          {/* Stats — subtle, not hero-centric */}
-          <div className="hero-actions mt-16 flex gap-12">
-            {[
-              { value: '2+', label: 'Years building' },
-              { value: '6+', label: 'AI projects shipped' },
-              { value: '15+', label: 'Technologies' },
-            ].map((s) => (
-              <div key={s.label}>
-                <div className="font-display text-2xl text-ice font-light">{s.value}</div>
-                <div className="text-ice-faint text-xs mt-1 font-body">{s.label}</div>
+          <div className="hero-stats mt-12 max-w-md">
+            <SystemWindow title="PLAYER STATS" variant="default" noAnimation>
+              <div className="grid grid-cols-3 gap-6 py-3">
+                {[
+                  { value: `${hunterProfile.yearsActive}+`, label: 'Years Active' },
+                  { value: `${hunterProfile.dungeonsCleared}+`, label: 'Dungeons Cleared' },
+                  { value: `${hunterProfile.techMastered}+`, label: 'Tech Mastered' },
+                ].map((s) => (
+                  <div key={s.label} className="text-center">
+                    <div className="font-display text-2xl text-ice font-light">{s.value}</div>
+                    <div className="text-ice-faint text-[10px] mt-1 font-display uppercase tracking-wider">
+                      {s.label}
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+              <div className="mt-3 pt-3 border-t border-cyan/10 flex justify-between items-center">
+                <span className="font-display text-[9px] text-ice-faint uppercase tracking-wider">
+                  ID: {hunterProfile.hunterId}
+                </span>
+                <span className="font-display text-[9px] text-amber uppercase tracking-wider">
+                  Guild: {hunterProfile.guild}
+                </span>
+              </div>
+            </SystemWindow>
           </div>
         </div>
 
-        {/* Right: Image — bleeds edge, no frame */}
-        <div className="hero-image relative lg:w-[420px] lg:h-[560px] w-full h-[50vh] overflow-hidden">
-          <img
-            src="/images/sai-solo-leveling.jpg"
-            alt="Sai Harshith Vanga"
-            className="w-full h-full object-cover"
-            style={{ filter: 'contrast(1.1) brightness(0.9)' }}
-          />
-          {/* Cyan edge glow — one side only */}
+        {/* RIGHT: Image */}
+        <div className="hero-image relative lg:w-[420px] lg:h-[560px] w-full h-[50vh] overflow-visible">
           <div
-            className="absolute inset-0"
+            className="absolute -inset-3 pointer-events-none"
             style={{
-              background: 'linear-gradient(180deg, rgba(0,229,255,0.08) 0%, transparent 60%)',
+              clipPath: 'polygon(3% 0%, 97% 0%, 100% 5%, 100% 95%, 97% 100%, 3% 100%, 0% 95%, 0% 5%)',
+              border: '1.5px solid rgba(124,58,237,0.4)',
+              boxShadow: '0 0 30px rgba(124,58,237,0.15)',
             }}
           />
-          {/* Subtle overlay gradient */}
-          <div
-            className="absolute inset-0"
+
+          <div className="relative w-full h-full overflow-hidden"
             style={{
-              background: 'linear-gradient(to left, transparent 0%, rgba(6,6,11,0.7) 100%)',
+              clipPath: 'polygon(3% 0%, 97% 0%, 100% 5%, 100% 95%, 97% 100%, 3% 100%, 0% 95%, 0% 5%)',
             }}
-          />
+          >
+            <img
+              src={hunterProfile.avatarPath}
+              alt={hunterProfile.playerName}
+              className="w-full h-full object-cover"
+              style={{ filter: 'contrast(1.1) brightness(0.85) saturate(0.9)' }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: 'linear-gradient(135deg, rgba(124,58,237,0.15) 0%, transparent 50%, rgba(0,212,255,0.06) 100%)',
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: 'linear-gradient(to left, transparent 0%, rgba(6,6,11,0.7) 100%)',
+              }}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Scroll hint — subtle */}
-      <div className="absolute bottom-10 left-8 opacity-30 hero-actions">
+      {/* Purple Beam */}
+      <div
+        className="hero-beam absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none"
+        style={{
+          width: 'min(300px, 30vw)',
+          height: '60vh',
+          background: 'linear-gradient(180deg, transparent 0%, rgba(124,58,237,0.08) 30%, rgba(124,58,237,0.2) 60%, rgba(124,58,237,0.08) 100%)',
+          filter: 'blur(40px)',
+          animation: 'beamPulse 4s ease-in-out infinite',
+        }}
+      />
+
+      {/* Scroll hint */}
+      <div className="hero-scroll absolute bottom-10 left-8 opacity-30">
         <div className="w-5 h-8 border border-ice-faint rounded-full flex items-start justify-center p-1">
           <div className="w-1 h-2 bg-ice-faint rounded-full animate-pulse" />
         </div>
       </div>
     </section>
   );
-}
+});
+
+export default Hero;

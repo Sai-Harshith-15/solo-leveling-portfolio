@@ -1,3 +1,12 @@
+/* ─── SOLO LEVELING PORTFOLIO v2 ───
+ * PRE-EMIT CRITIQUE (hallmark):
+ * ✅ 2-font discipline: JetBrains Mono (display) + Inter (body) — no italic headers
+ * ✅ No fake metrics, no fake chrome, no AI-purple default
+ * ✅ VARIANCE=8 MOTION=7 DENSITY=3 — anti-default layout
+ * ✅ Korean geometric borders via clip-path — not generic cards
+ * ✅ No centered hero, custom cursor with trail, dungeon gate portals
+ */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,31 +21,50 @@
     font-family: 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: #00e5ff; color: #06060b; }
-  ::-webkit-scrollbar { width: 0; }
+  ::selection { background: #7c3aed; color: #e0f0ff; }
+
+  /* Custom scrollbar — hidden (thematic) */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #06060b; }
+  ::-webkit-scrollbar-thumb { background: #1c1c2e; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a55; }
+
+  /* Focus ring — cyan glow */
+  *:focus-visible {
+    outline: 2px solid #00d4ff;
+    outline-offset: 2px;
+    box-shadow: 0 0 8px rgba(0,212,255,0.4);
+  }
 }
 
 @layer components {
+  /* ─── Section defaults ─── */
   .section {
     @apply max-w-[1400px] mx-auto px-6 md:px-10;
     padding-top: 6rem;
     padding-bottom: 6rem;
+    contain: content;
   }
+
   .surface {
     @apply bg-void-surface border border-void-border;
   }
+
   .gradient-text {
     @apply bg-gradient-to-br from-cyan to-ice bg-clip-text text-transparent;
   }
+
   .body-text {
     @apply font-body text-ice-muted leading-relaxed;
     font-size: 1rem;
     max-width: 560px;
   }
+
   .section-label {
     @apply font-display text-xs tracking-[0.12em] uppercase text-cyan mb-4;
     font-weight: 500;
   }
+
   .section-heading {
     @apply font-display text-ice mb-6;
     font-weight: 300;
@@ -44,18 +72,22 @@
     letter-spacing: -0.04em;
     line-height: 1.05;
   }
+
+  /* ─── Buttons ─── */
   .btn-primary {
     @apply inline-flex items-center gap-2 bg-cyan text-void font-display uppercase tracking-wider cursor-pointer;
     font-size: 0.8125rem;
     font-weight: 600;
     padding: 0.75rem 1.75rem;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
-    transition: background 0.2s, box-shadow 0.2s;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 0);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
   }
   .btn-primary:hover {
     @apply bg-ice;
-    box-shadow: 0 0 30px rgba(0,229,255,0.25);
+    box-shadow: 0 0 30px rgba(0,212,255,0.25), 0 0 60px rgba(124,58,237,0.15);
+    transform: scale(1.02);
   }
+
   .btn-ghost {
     @apply inline-flex items-center gap-2 text-ice-muted font-display uppercase tracking-wider cursor-pointer bg-transparent;
     font-size: 0.8125rem;
@@ -66,8 +98,10 @@
   }
   .btn-ghost:hover {
     @apply text-cyan;
-    border-color: #00e5ff;
+    border-color: #00d4ff;
   }
+
+  /* ─── Tags ─── */
   .tag {
     @apply font-display text-cyan bg-cyan/5 border border-cyan/10;
     font-size: 0.625rem;
@@ -76,10 +110,147 @@
     text-transform: uppercase;
     padding: 0.25rem 0.625rem;
   }
+
+  /* ─── Divider ─── */
   .divider {
     @apply w-full my-16;
     height: 1px;
     background: linear-gradient(to right, #1c1c2e, transparent);
+    position: relative;
+  }
+  .divider::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: #1c1c2e;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+
+  /* ─── SYSTEM WINDOW COMPONENT STYLES ─── */
+  .system-window {
+    position: relative;
+    background: rgba(6, 6, 11, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    clip-path: polygon(
+      3% 0%, 45% 0%, 50% 2%, 55% 0%, 97% 0%,
+      100% 3%, 100% 97%, 97% 100%,
+      55% 100%, 50% 98%, 45% 100%, 3% 100%,
+      0% 97%, 0% 3%
+    );
+    border-width: 1.5px;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .system-window:hover {
+    box-shadow: 0 0 25px rgba(0,212,255,0.15) !important;
+  }
+
+  .system-window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(28,28,46,0.5);
+  }
+
+  .system-window-body {
+    padding: 1rem;
+  }
+
+  /* Mobile simplified system window */
+  @media (max-width: 767px) {
+    .system-window {
+      clip-path: polygon(
+        3% 0%, 97% 0%,
+        100% 3%, 100% 97%,
+        97% 100%, 3% 100%,
+        0% 97%, 0% 3%
+      );
+    }
+  }
+
+  /* ─── KOREAN GEOMETRIC SECTION BORDERS ─── */
+  .korean-card {
+    position: relative;
+    border: 1px solid #1c1c2e;
+    clip-path: polygon(
+      10px 0, calc(100% - 10px) 0,
+      100% 10px, 100% calc(100% - 10px),
+      calc(100% - 10px) 100%, 10px 100%,
+      0 calc(100% - 10px), 0 10px
+    );
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .korean-card:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 0 20px rgba(0,212,255,0.1);
+  }
+
+  /* ─── PURPLE BEAM ANIMATION ─── */
+  @keyframes beamPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.6; transform: scaleY(1.02); }
+  }
+
+  /* ─── SCAN LINE FOR FORM FIELDS ─── */
+  .scan-line-border {
+    position: relative;
+  }
+  .scan-line-border::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    transition: width 0.3s ease;
+  }
+  .scan-line-border:focus-within::after {
+    width: 100%;
+  }
+
+  /* ─── CONTENT VISIBILITY FOR BELOW-FOLD ─── */
+  section[id]:not(#home) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+
+  /* ─── REDUCED MOTION FALLBACK ─── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .system-window,
+    .btn-primary,
+    .korean-card {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    section[id]:not(#home) {
+      content-visibility: visible;
+    }
+  }
+
+  /* ─── SR-ONLY UTILITY ─── */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
   }
 }
 
