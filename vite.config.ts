@@ -6,5 +6,17 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173
-  }
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-three': ['three'],
+          'vendor-animation': ['gsap', 'gsap/ScrollTrigger', 'motion'],
+          'vendor-icons': ['@phosphor-icons/react'],
+        },
+      },
+    },
+  },
 })
