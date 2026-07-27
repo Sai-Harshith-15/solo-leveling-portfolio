@@ -1,74 +1,57 @@
 import { useState, useEffect } from 'react';
-import { HiMenu, HiX } from 'react-icons/hi';
+import { motion, AnimatePresence } from 'motion/react';
 
 const links = [
-  { name: 'Home', href: '#home' },
+  { name: 'Work', href: '#projects' },
   { name: 'Skills', href: '#skills' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
+  { name: 'About', href: '#about' },
   { name: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  let lastScroll = 0;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => {
+      const now = window.scrollY;
+      setVisible(now < 100 || now < lastScroll);
+      lastScroll = now;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? 'glass py-3' : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a href="#home" className="text-2xl font-extrabold gradient-text">
-          SH<span className="text-text-primary">.</span>
-        </a>
-
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a
-              key={l.name}
-              href={l.href}
-              className="text-text-secondary hover:text-text-primary transition-colors text-sm font-medium"
-            >
-              {l.name}
-            </a>
-          ))}
-          <a href="/resume.pdf" download className="btn-primary text-sm px-5 py-2.5">
-            Download Resume
-          </a>
-        </div>
-
-        {/* Mobile toggle */}
-        <button
-          className="md:hidden text-text-primary text-2xl"
-          onClick={() => setMobileOpen(!mobileOpen)}
+    <AnimatePresence>
+      {visible && (
+        <motion.nav
+          initial={{ y: -80 }}
+          animate={{ y: 0 }}
+          exit={{ y: -80 }}
+          className="fixed top-0 inset-x-0 z-50"
         >
-          {mobileOpen ? <HiX /> : <HiMenu />}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden glass border-t border-border-card mt-3 px-6 py-4 flex flex-col gap-4">
-          {links.map((l) => (
-            <a key={l.name} href={l.href} className="text-text-secondary hover:text-text-primary"
-               onClick={() => setMobileOpen(false)}>
-              {l.name}
+          <div className="max-w-[1400px] mx-auto px-8 py-6 flex items-center justify-between">
+            <a href="#home" className="font-display text-cyan text-xl font-bold tracking-tighter">
+              SH
             </a>
-          ))}
-          <a href="/resume.pdf" download className="btn-primary text-center text-sm py-2.5">
-            Download Resume
-          </a>
-        </div>
+            <div className="hidden md:flex items-center gap-8">
+              {links.map((l) => (
+                <a
+                  key={l.name}
+                  href={l.href}
+                  className="font-display text-xs tracking-widest uppercase text-ice-muted hover:text-cyan transition-colors"
+                >
+                  {l.name}
+                </a>
+              ))}
+              <a href="/resume.pdf" download className="btn-primary text-[0.6875rem] px-4 py-2">
+                Resume ↓
+              </a>
+            </div>
+          </div>
+        </motion.nav>
       )}
-    </nav>
+    </AnimatePresence>
   );
 }

@@ -1,98 +1,102 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import LightRay from './LightRay';
 
 export default function Hero() {
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
-  const btnRef = useRef<HTMLDivElement>(null);
-  const statsRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from(imgRef.current, { opacity: 0, scale: 0.8, duration: 1.2 })
-      .from(titleRef.current, { opacity: 0, y: 40, duration: 0.8 }, '-=0.6')
-      .from(subtitleRef.current, { opacity: 0, y: 20, duration: 0.6 }, '-=0.4')
-      .from(btnRef.current, { opacity: 0, y: 20, duration: 0.6 }, '-=0.3')
-      .from(statsRef.current, { opacity: 0, y: 20, duration: 0.6 }, '-=0.3');
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-image', { opacity: 0, scale: 1.05, duration: 1.4, ease: 'power3.out' });
+      gsap.from('.hero-line', { opacity: 0, x: -20, duration: 0.8, delay: 0.4 });
+      gsap.from('.hero-name', { opacity: 0, y: 30, duration: 0.8, delay: 0.6 });
+      gsap.from('.hero-role', { opacity: 0, y: 20, duration: 0.8, delay: 0.75 });
+      gsap.from('.hero-text', { opacity: 0, y: 20, duration: 0.8, delay: 0.9 });
+      gsap.from('.hero-actions', { opacity: 0, y: 20, duration: 0.8, delay: 1.1 });
+    }, sectionRef);
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"
+      ref={sectionRef}
+      className="relative min-h-screen flex items-center overflow-hidden"
+      style={{ paddingTop: '6rem' }}
     >
-      {/* Light Ray from top */}
-      <LightRay />
+      <div className="w-full max-w-[1400px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-0">
+        {/* Left: Text — left aligned, stacked */}
+        <div className="flex flex-col justify-center py-16 lg:py-0 lg:pr-16">
+          <div className="hero-line w-12 h-px bg-cyan mb-8" />
 
-      <div className="max-w-6xl mx-auto px-6 w-full flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-        {/* Left: Image */}
-        <div ref={imgRef} className="relative flex-shrink-0">
-          {/* Aura rings */}
-          <div className="absolute -inset-8 aura-ring" style={{ width: 'calc(100% + 4rem)', height: 'calc(100% + 4rem)', top: '-2rem', left: '-2rem' }} />
-          <div className="absolute -inset-12 aura-ring opacity-50" style={{ width: 'calc(100% + 6rem)', height: 'calc(100% + 6rem)', top: '-3rem', left: '-3rem', animationDelay: '0.5s' }} />
-          
-          {/* Image container */}
-          <div className="relative w-64 h-80 lg:w-72 lg:h-96 rounded-2xl overflow-hidden border-2 border-purple-primary/30 glow-purple">
-            <img
-              src="/images/sai-solo-leveling.jpg"
-              alt="Sai Harshith Vanga"
-              className="w-full h-full object-cover"
-            />
-            {/* Overlay gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-bg-deep/80 via-transparent to-purple-dark/30" />
-          </div>
-        </div>
+          <p className="section-label hero-line">Full Stack AI Developer</p>
 
-        {/* Right: Text */}
-        <div className="flex-1 text-center lg:text-left">
-          <p className="text-cyan-accent text-sm font-medium mb-3 tracking-widest uppercase">
-            Available for freelance &amp; full-time
-          </p>
-          
-          <h1 ref={titleRef} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
-            <span className="gradient-text">Full Stack AI</span>
+          <h1 className="hero-name font-display font-light text-[clamp(2.5rem,8vw,6rem)] leading-[0.95] tracking-[-0.04em] text-ice mb-6">
+            Sai
             <br />
-            <span className="text-text-primary">Developer</span>
+            Harshith
+            <br />
+            <span className="text-cyan">Vanga</span>
           </h1>
-          
-          <p ref={subtitleRef} className="text-text-secondary text-lg max-w-lg mx-auto lg:mx-0 mb-8">
-            Building intelligent applications with React, Python, and AI Integration. 
-            Specializing in agentic AI, RAG systems, and modern full-stack technologies.
+
+          <p className="hero-text body-text mb-10">
+            I build production AI systems — agentic workflows, RAG pipelines, and full-stack
+            applications. Currently shipping at Viprata Software. Open to freelance &amp; full-time.
           </p>
 
-          {/* Stats */}
-          <div ref={statsRef} className="flex gap-6 mb-8 justify-center lg:justify-start">
+          <div className="hero-actions flex flex-wrap gap-4">
+            <a href="/resume.pdf" download className="btn-primary">
+              Download Resume
+            </a>
+            <a href="#projects" className="btn-ghost">
+              View Work →
+            </a>
+          </div>
+
+          {/* Stats — subtle, not hero-centric */}
+          <div className="hero-actions mt-16 flex gap-12">
             {[
-              { value: '2+', label: 'Years Exp' },
-              { value: '15+', label: 'Tech Stack' },
-              { value: '6+', label: 'AI Projects' },
+              { value: '2+', label: 'Years building' },
+              { value: '6+', label: 'AI projects shipped' },
+              { value: '15+', label: 'Technologies' },
             ].map((s) => (
-              <div key={s.label} className="text-center">
-                <div className="text-2xl font-bold gradient-text">{s.value}</div>
-                <div className="text-text-muted text-xs mt-1">{s.label}</div>
+              <div key={s.label}>
+                <div className="font-display text-2xl text-ice font-light">{s.value}</div>
+                <div className="text-ice-faint text-xs mt-1 font-body">{s.label}</div>
               </div>
             ))}
           </div>
+        </div>
 
-          {/* Buttons */}
-          <div ref={btnRef} className="flex gap-4 justify-center lg:justify-start">
-            <a href="/resume.pdf" download className="btn-primary relative z-20">
-              Download Resume ⬇
-            </a>
-            <a href="#projects" className="btn-outline">
-              View My Work →
-            </a>
-          </div>
+        {/* Right: Image — bleeds edge, no frame */}
+        <div className="hero-image relative lg:w-[420px] lg:h-[560px] w-full h-[50vh] overflow-hidden">
+          <img
+            src="/images/sai-solo-leveling.jpg"
+            alt="Sai Harshith Vanga"
+            className="w-full h-full object-cover"
+            style={{ filter: 'contrast(1.1) brightness(0.9)' }}
+          />
+          {/* Cyan edge glow — one side only */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: 'linear-gradient(180deg, rgba(0,229,255,0.08) 0%, transparent 60%)',
+            }}
+          />
+          {/* Subtle overlay gradient */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: 'linear-gradient(to left, transparent 0%, rgba(6,6,11,0.7) 100%)',
+            }}
+          />
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <svg className="w-6 h-6 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
+      {/* Scroll hint — subtle */}
+      <div className="absolute bottom-10 left-8 opacity-30 hero-actions">
+        <div className="w-5 h-8 border border-ice-faint rounded-full flex items-start justify-center p-1">
+          <div className="w-1 h-2 bg-ice-faint rounded-full animate-pulse" />
+        </div>
       </div>
     </section>
   );

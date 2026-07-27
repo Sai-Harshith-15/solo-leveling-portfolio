@@ -1,56 +1,83 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { skills } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SkillsBento() {
+const skillGroups = [
+  {
+    label: 'Languages',
+    items: ['TypeScript', 'Python', 'Dart', 'Java', 'SQL'],
+  },
+  {
+    label: 'Frontend',
+    items: ['React', 'Next.js', 'Tailwind CSS', 'Flutter'],
+  },
+  {
+    label: 'Backend',
+    items: ['FastAPI', 'Django', 'Node.js', 'PostgreSQL', 'MongoDB', 'Redis'],
+  },
+  {
+    label: 'AI & Agents',
+    items: ['LangChain', 'CrewAI', 'RAG', 'OpenAI', 'Pinecone'],
+  },
+  {
+    label: 'Infrastructure',
+    items: ['Docker', 'AWS', 'Kubernetes', 'GitHub Actions', 'Azure'],
+  },
+];
+
+export default function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const cards = sectionRef.current?.querySelectorAll('.skill-card');
-    if (!cards) return;
-    gsap.from(cards, {
-      opacity: 0,
-      y: 40,
-      scale: 0.9,
-      stagger: 0.05,
-      duration: 0.6,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 75%',
-        toggleActions: 'play none none reverse',
-      },
-    });
+    const ctx = gsap.context(() => {
+      gsap.from('.skill-group', {
+        opacity: 0,
+        y: 40,
+        stagger: 0.12,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 70%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
   }, []);
 
   return (
     <section id="skills" ref={sectionRef} className="section">
-      <p className="text-cyan-accent text-sm font-medium mb-2 tracking-widest uppercase text-center">Technical Expertise</p>
-      <h2 className="section-title text-center">
-        <span className="gradient-text">Skills</span> in Orbit
+      <p className="section-label">Technical Range</p>
+      <h2 className="section-heading mb-16">
+        Stack<br />&amp; Capabilities
       </h2>
-      <p className="section-subtitle text-center mx-auto">
-        My technology stack spans frontend, backend, AI integration, and DevOps. 
-        Hover over each card to see the glow effect.
-      </p>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {skills.map((skill) => (
-          <div
-            key={skill.name}
-            className="skill-card bento-card flex flex-col items-center gap-2 text-center group cursor-default"
-          >
-            <span className="text-3xl group-hover:scale-125 transition-transform duration-300">
-              {skill.icon}
-            </span>
-            <span className="text-sm font-medium text-text-primary">{skill.name}</span>
-            <span className="text-[10px] text-text-muted uppercase tracking-wider">{skill.category}</span>
+      {/* Asymmetric groups — NOT a uniform grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-12">
+        {skillGroups.map((group) => (
+          <div key={group.label} className="skill-group">
+            <h3 className="font-display text-xs tracking-[0.15em] uppercase text-cyan mb-4">
+              {group.label}
+            </h3>
+            <ul className="space-y-2">
+              {group.items.map((skill) => (
+                <li
+                  key={skill}
+                  className="font-body text-ice-muted hover:text-ice transition-colors cursor-default text-sm"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
+
+      {/* Divider */}
+      <div className="divider" />
     </section>
   );
 }

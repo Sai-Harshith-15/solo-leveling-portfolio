@@ -1,15 +1,15 @@
 export default function Footer() {
   return (
-    <footer className="border-t border-border-card py-8 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <a href="#home" className="text-xl font-extrabold gradient-text">
-          SH<span className="text-text-primary">.</span>
+    <footer className="border-t border-void-border py-10 px-8">
+      <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <a href="#home" className="font-display text-cyan text-lg font-bold">
+          SH
         </a>
-        <p className="text-text-muted text-sm">
-          © {new Date().getFullYear()} Sai Harshith Vanga. Built with React + GSAP + Three.js
+        <p className="font-body text-xs text-ice-faint">
+          Built with React · GSAP · Three.js — {new Date().getFullYear()}
         </p>
-        <a href="#home" className="text-text-muted hover:text-cyan-accent text-sm transition-colors">
-          ↑ Back to Top
+        <a href="#home" className="font-display text-[10px] tracking-[0.15em] uppercase text-ice-faint hover:text-cyan transition-colors">
+          ↑ Top
         </a>
       </div>
     </footer>
