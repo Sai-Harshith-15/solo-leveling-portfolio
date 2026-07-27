@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-deep: #0a0a0f;
+  --color-bg-card: #12121a;
+  --color-bg-card-hover: #1a1a28;
+  --color-purple-dark: #1a0a2e;
+  --color-purple-primary: #6c2bd9;
+  --color-purple-glow: #8b5cf6;
+  --color-purple-light: #a78bfa;
+  --color-cyan-accent: #00d4ff;
+  --color-cyan-glow: #22d3ee;
+  --color-text-primary: #f0f0ff;
+  --color-text-secondary: #8888aa;
+  --color-text-muted: #555577;
+  --color-border-card: #1e1e30;
+  --color-shadow-glow: rgba(108, 43, 217, 0.3);
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+::selection { background: var(--color-purple-glow); color: white; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--color-purple-primary); border-radius: 3px; }
+
+/* Glassmorphism */
+.glass {
+  background: rgba(18, 18, 26, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border-card);
+}
+
+/* Glow effects */
+.glow-purple {
+  box-shadow: 0 0 20px var(--color-shadow-glow), 0 0 60px rgba(108, 43, 217, 0.15);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2), 0 0 40px rgba(0, 212, 255, 0.1);
+}
+.glow-text {
+  text-shadow: 0 0 20px var(--color-shadow-glow), 0 0 40px rgba(108, 43, 217, 0.3);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-purple-glow), var(--color-cyan-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Bento card base */
+.bento-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+.bento-card:hover {
+  background: var(--color-bg-card-hover);
+  border-color: var(--color-purple-primary);
+  box-shadow: 0 0 20px var(--color-shadow-glow);
+  transform: translateY(-2px);
+}
+
+/* Solo Leveling aura effect */
+.aura-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: linear-gradient(var(--color-bg-deep), var(--color-bg-deep)) padding-box,
+              linear-gradient(135deg, var(--color-purple-primary), var(--color-cyan-accent)) border-box;
+  animation: aura-pulse 3s ease-in-out infinite;
+}
+@keyframes aura-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.95); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* Light ray beam */
+.light-ray {
+  background: linear-gradient(to bottom, 
+    rgba(108, 43, 217, 0.6) 0%, 
+    rgba(139, 92, 246, 0.3) 40%,
+    rgba(0, 212, 255, 0.1) 70%,
+    transparent 100%
+  );
+  filter: blur(20px);
+  animation: ray-flicker 4s ease-in-out infinite;
+}
+@keyframes ray-flicker {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-purple-primary), var(--color-purple-glow));
+  color: white;
+  padding: 0.75rem 1.75rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 30px var(--color-shadow-glow);
+  transform: translateY(-1px);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary:hover::after { opacity: 1; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text-primary);
+  padding: 0.75rem 1.75rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid var(--color-border-card);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  border-color: var(--color-purple-primary);
+  box-shadow: 0 0 20px var(--color-shadow-glow);
+}
+
+/* Section spacing */
+.section { padding: 6rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.section-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+  max-width: 600px;
+}
